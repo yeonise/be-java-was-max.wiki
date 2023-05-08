@@ -32,6 +32,8 @@ test {
 }
 ```
 
+<br/>
+
 ## `logback`
 
 로깅(logging)이란 애플리케이션이 동작하는 동안 **시스템의 상태나 동작 정보를 시간순으로 기록하는 것**을 의미한다.
@@ -39,6 +41,8 @@ test {
 로깅은 개발 영역 중 '비기능 요구사항'에 속한다. 즉, 사용자나 고객에게 필요한 기능은 아니라는 의미이다. 하지만 로깅은 디버깅하거나 개발 이후 발생한 문제를 해결할 때 원인을 분석하는 데 꼭 필요한 요소다.
 
 자바 진영에서 가장 많이 사용되는 로깅 프레임워크는 **LogBack**이다. LogBack이란 log4j 이후에 출시된 로깅 프레임워크로서 slf4j를 기반으로 구현됐으며, 과거에 사용되던 log4j에 비해 월등한 성능을 자랑한다. 또한 스프링 부트의 `spring-boot-starter-web` 라이브러리 내부에 내장돼 있어 별도의 의존성을 추가하지 않아도 사용할 수 있다.
+
+<br/>
 
 **LogBack의 특징**
 
@@ -52,9 +56,66 @@ test {
 slf4j(Simple Logging Facade for Java): 2006년에 출시된 로깅 추상화 라이브러리. 다른 로깅 라이브러리들과의 연결을 용이하게 하기 위한 인터페이스를 제공.  
 LogBack: 2009년에 log4j의 창시자인 Ceki Gülcü에 의해 개발된 로깅 라이브러리. log4j를 개선.
 
+<br/>
+
+**LogBack 설정**
+
+일반적으로 `classpath`에 있는 설정 파일을 자동으로 참조하므로 LogBack 설정 파일은 `resource` 폴더 안에 생성한다. 파일명의 경우, 일반적인 자바 또는 스프링 프로젝트에서는 `logback.xml`이라는 이름으로 참조하지만 스프링 부트에서는 `logback-spring.xml` 파일을 참조한다.
+
+> WAS는 스프링 부트 프로젝트가 아니기 때문에 `logback.xml`으로 설정한다.
+
+``` xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration>
+<configuration>
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<layout class="ch.qos.logback.classic.PatternLayout">
+			<Pattern>%d{HH:mm:ss.SSS} [%-5level] [%thread] [%logger{36}] - %m%n</Pattern>
+		</layout>
+	</appender>
+	
+	<root level="DEBUG">
+		<appender-ref ref="STDOUT" />
+	</root>
+</configuration>
+```
+
+- `<?xml version="1.0" encoding="UTF-8"?>` : 버전과 인코딩 방식 선언
+
+- Appender 영역 : 로그의 형태를 설정하고 어떤 방법으로 출력할 것인지 설정
+  - `class="ch.qos.logback.core.ConsoleAppender"` : 콘솔에 로그를 출력
+  - FileAppender : 파일에 로그를 저장
+  - RollingFileAppender : 여러 개의 파일을 순회하면서 로그를 저장
+  - SMTPAppender : 메일로 로그를 전송
+  - DBAppender : 데이터베이스에 로그를 저장
+  - `<Pattern>%d{HH:mm:ss.SSS} [%-5level] [%thread] [%logger{36}] - %m%n</Pattern>` : 로그의 표현 형식을 패턴으로 정의
+
+- Root 영역 : 설정 파일에 정의된 Appender를 활용하기 위해 Root 영역에서 Appender를 참조해서 로깅 레벨을 설정
+  - 모든 패키지에 적용 예시
+  ``` xml
+  <root level="INFO">
+    <appender-ref ref="console"/>
+    <appender-ref ref="INFO_LOG"/>
+  </root>
+  ```
+  - 특정 패키지에 적용 예시
+  ``` xml
+  <logger name="com.springboot.api.controller" level="DEBUG" additivity="false">
+    <appender-ref ref="console"/>
+    <appender-ref ref="INFO_LOG"/>
+  </logger>
+  ```
+    - `name="com.springboot.api.controller"` : 패키지 단위로 로깅이 적용될 범위 지정
+    - `level="DEBUG"` : 로그 레벨 지정
+    - `additivity="false"` : 지정한 패키지 범위에 하위 패키지를 포함할지 여부를 결정 (default=true)
+
+<br/>
+
 ## `guava`
 
 Guava는 구글에서 만든 Java 프로그래밍을 위한 라이브러리로, Java의 표준 라이브러리에서 제공하지 않는 유용한 기능을 제공한다.
+
+<br/>
 
 **Guava의 주요 기능**
 
