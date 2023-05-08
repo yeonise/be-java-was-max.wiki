@@ -126,3 +126,30 @@ Guava는 구글에서 만든 Java 프로그래밍을 위한 라이브러리로,
 5. 이벤트/리스너 프로그래밍: 이벤트/리스너 프로그래밍을 지원하는 유틸리티를 제공. _ex) EventBus_
 6. 캐싱: 캐싱을 지원하는 유틸리티를 제공. _ex) CacheBuilder_
 7. 타임스탬프: 타임스탬프 처리를 위한 유틸리티를 제공. _ex) Stopwatch_
+
+<br/>
+
+**Guava의 사용**
+
+``` java
+package db;
+
+import com.google.common.collect.Maps; // Guava 라이브러리 사용
+
+public class Database {
+    // Maps.newHashMap()는 Guava 라이브러리에서 제공하는 팩토리 메서드로, 내부적으로 new HashMap<>()를 호출하여 HashMap 객체를 생성한다.
+    private static Map<String, User> users = Maps.newHashMap(); // Maps.newHashMap()는 null 값이 허용되지 않는 Map을 생성
+
+    public static void addUser(User user) {
+        users.put(user.getUserId(), user);
+    }
+
+    public static User findUserById(String userId) {
+        return users.get(userId);
+    }
+
+    public static Collection<User> findAll() {
+        return users.values();
+    }
+}
+```
