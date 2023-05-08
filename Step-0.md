@@ -44,7 +44,7 @@ test {
 
 <br/>
 
-**LogBack의 특징**
+### LogBack의 특징
 
   - 5개의 로그 레벨(TRACE, DEBUG, INFO, WARN, ERROR)를 설정할 수 있다.
   - 실제 운영 환경과 개발 환경에서 각각 다른 출력 레벨을 설정해서 로그를 확인할 수 있다.
@@ -58,7 +58,7 @@ LogBack: 2009년에 log4j의 창시자인 Ceki Gülcü에 의해 개발된 로�
 
 <br/>
 
-**LogBack 설정**
+### LogBack 설정
 
 일반적으로 `classpath`에 있는 설정 파일을 자동으로 참조하므로 LogBack 설정 파일은 `resource` 폴더 안에 생성한다. 파일명의 경우, 일반적인 자바 또는 스프링 프로젝트에서는 `logback.xml`이라는 이름으로 참조하지만 스프링 부트에서는 `logback-spring.xml` 파일을 참조한다.
 
@@ -111,13 +111,33 @@ LogBack: 2009년에 log4j의 창시자인 Ceki Gülcü에 의해 개발된 로�
 
 <br/>
 
+### LogBack 적용
+
+LogBack은 출력할 메시지를 Appender에게 전달할 `Logger` 객체를 각 클래스에 정의해서 사용한다. 다음과 같이 해당 클래스의 LOGGER 전역 변수로 `Logger` 객체를 정의한다.
+
+``` java
+private static final Logger LOGGER = LoggerFactory.getLogger(RequestHandler.class);
+```
+
+`Logger`는 `LoggerFactory`를 통해 객체를 생성한다. 이때 클래스의 이름을 함께 지정해서 클래스의 정보를 `Logger`에서 가져가게 한다.
+
+<br/>
+
+``` java
+logger.debug("New Client Connect! Connected IP : {}, Port : {}", connection.getInetAddress(), connection.getPort());
+```
+
+`Logger`의 메서드를 호출한다. 설정한 로그 레벨과 그보다 높은 우선순위를 갖는 것들만 출력된다.
+
+<br/>
+
 ## `guava`
 
 Guava는 구글에서 만든 Java 프로그래밍을 위한 라이브러리로, Java의 표준 라이브러리에서 제공하지 않는 유용한 기능을 제공한다.
 
 <br/>
 
-**Guava의 주요 기능**
+### Guava의 주요 기능
 
 1. 컬렉션 프레임워크 확장: 더 다양한 컬렉션 타입과 기능을 제공. _ex) Immutable Collections, Multimaps, BiMaps, Tables 등_
 2. 문자열 처리: 문자열 처리를 위한 다양한 유틸리티를 제공. _ex) Strings, Joiner, Splitter, CharMatcher 등_
@@ -129,7 +149,7 @@ Guava는 구글에서 만든 Java 프로그래밍을 위한 라이브러리로,
 
 <br/>
 
-**Guava의 사용**
+### Guava의 사용
 
 ``` java
 package db;
